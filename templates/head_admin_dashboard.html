@@ -1,0 +1,255 @@
+
+{% extends "base.html" %}
+
+{% block heading %}
+Executive Overview
+{% endblock %}
+
+{% block content %}
+
+<!-- WELCOME SECTION -->
+<section class="welcome-row">
+    <div>
+        <span class="eyebrow">PEOPLE, PERFORMANCE & PROGRESS</span>
+        <h1>Welcome, {{ current_user.name.split()[0] }}</h1>
+        <p>Your organisation's training and workforce overview.</p>
+    </div>
+</section>
+
+<!-- ORGANISATION STATISTICS -->
+<div class="stats-grid">
+
+    <a href="{{ url_for('team') }}" class="stat-card">
+        <span class="stat-icon purple">♙</span>
+        <small>TOTAL USERS</small>
+        <strong>{{ total_users }}</strong>
+        <em>Administrators and employees →</em>
+    </a>
+
+    <a href="{{ url_for('team') }}" class="stat-card">
+        <span class="stat-icon orange">◈</span>
+        <small>ADMINISTRATORS</small>
+        <strong>{{ admin_count }}</strong>
+        <em>Organisation management →</em>
+    </a>
+
+    <a href="{{ url_for('team') }}" class="stat-card">
+        <span class="stat-icon green">♧</span>
+        <small>EMPLOYEES</small>
+        <strong>{{ employee_count }}</strong>
+        <em>Registered team members →</em>
+    </a>
+
+    <a href="{{ url_for('team') }}" class="stat-card">
+        <span class="stat-icon purple">✓</span>
+        <small>ACTIVE USERS</small>
+        <strong>{{ active_users }}</strong>
+        <em>Currently active accounts →</em>
+    </a>
+
+</div>
+
+<!-- TRAINING STATISTICS -->
+<div class="stats-grid">
+
+    <a href="{{ url_for('courses') }}" class="stat-card">
+        <small>TRAINING PROGRAMMES</small>
+        <strong>{{ courses }}</strong>
+        <em>Total available programmes →</em>
+    </a>
+
+    <a href="{{ url_for('enrollments') }}" class="stat-card">
+        <small>ASSIGNMENTS</small>
+        <strong>{{ enrollments }}</strong>
+        <em>Total training assignments →</em>
+    </a>
+
+    <a href="{{ url_for('enrollments') }}" class="stat-card">
+        <small>COMPLETED</small>
+        <strong>{{ completed }}</strong>
+        <em>Successfully completed →</em>
+    </a>
+
+</div>
+
+<!-- QUICK ACCESS SECTION -->
+<section class="panel" style="margin-bottom: 24px;">
+    <div class="panel-head">
+        <div>
+            <span class="eyebrow">QUICK ACCESS</span>
+            <h3>Executive control centre</h3>
+        </div>
+        <span class="status completed">HEAD ADMIN</span>
+    </div>
+
+    <div class="stats-grid">
+
+        <a href="{{ url_for('team') }}" class="stat-card">
+            <span class="stat-icon purple">♙</span>
+            <small>PEOPLE & TEAMS</small>
+            <strong>Manage Users</strong>
+            <em>Create and oversee accounts →</em>
+        </a>
+
+        <a href="{{ url_for('courses') }}" class="stat-card">
+            <span class="stat-icon orange">▤</span>
+            <small>TRAINING CATALOGUE</small>
+            <strong>Programmes</strong>
+            <em>Create and manage training →</em>
+        </a>
+
+        <a href="{{ url_for('enrollments') }}" class="stat-card">
+            <span class="stat-icon green">◷</span>
+            <small>TRAINING MANAGEMENT</small>
+            <strong>Assignments</strong>
+            <em>Assign and monitor learning →</em>
+        </a>
+
+        <a href="{{ url_for('announcements') }}" class="stat-card">
+            <span class="stat-icon purple">✳</span>
+            <small>COMMUNICATION</small>
+            <strong>Announcements</strong>
+            <em>Publish organisation updates →</em>
+        </a>
+
+        <a href="{{ url_for('feedback_results') }}" class="stat-card">
+            <span class="stat-icon orange">▥</span>
+            <small>EMPLOYEE INSIGHTS</small>
+            <strong>Feedback Reports</strong>
+            <em>Review training feedback →</em>
+        </a>
+
+        <a href="{{ url_for('profile') }}" class="stat-card">
+            <span class="stat-icon green">⚙</span>
+            <small>ACCOUNT SETTINGS</small>
+            <strong>My Profile</strong>
+            <em>Manage your account →</em>
+        </a>
+
+    </div>
+</section>
+
+<!-- RECENT ORGANISATION ACTIVITY -->
+<div class="content-grid">
+
+    <section class="panel">
+        <div class="panel-head">
+            <div>
+                <span class="eyebrow">ORGANISATION ACTIVITY</span>
+                <h3>Latest training assignments</h3>
+            </div>
+            <a class="text-link" href="{{ url_for('enrollments') }}">
+                View all →
+            </a>
+        </div>
+
+        {% if recent %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>EMPLOYEE</th>
+                        <th>PROGRAMME</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in recent %}
+                    <tr>
+                        <td>
+                            <div class="person-cell">
+                                <span class="mini-avatar">
+                                    {{ item.employee.name[:1] }}
+                                </span>
+                                <span>
+                                    <b>{{ item.employee.name }}</b>
+                                    <small>{{ item.employee.department }}</small>
+                                </span>
+                            </div>
+                        </td>
+
+                        <td>{{ item.course.title }}</td>
+
+                        <td>
+                            <span class="status {{ item.status|lower|replace(' ','-') }}">
+                                {{ item.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            No training assignments available yet.
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- EXECUTIVE CONTROL LINKS -->
+    <section class="panel quick-panel">
+        <span class="eyebrow">EXECUTIVE CONTROL</span>
+        <h3>Organisation management</h3>
+
+        <a href="{{ url_for('team') }}">
+            ♙
+            <span>
+                <b>Manage people</b>
+                <small>Oversee employees and administrators</small>
+            </span>
+            <i>→</i>
+        </a>
+
+        <a href="{{ url_for('courses') }}">
+            ▤
+            <span>
+                <b>Training programmes</b>
+                <small>Review organisation learning paths</small>
+            </span>
+            <i>→</i>
+        </a>
+
+        <a href="{{ url_for('enrollments') }}">
+            ◷
+            <span>
+                <b>Training assignments</b>
+                <small>Monitor training progress</small>
+            </span>
+            <i>→</i>
+        </a>
+
+        <a href="{{ url_for('announcements') }}">
+            ✳
+            <span>
+                <b>Announcements</b>
+                <small>Publish organisation-wide updates</small>
+            </span>
+            <i>→</i>
+        </a>
+
+        <a href="{{ url_for('feedback_results') }}">
+            ▥
+            <span>
+                <b>Feedback insights</b>
+                <small>Review employee feedback</small>
+            </span>
+            <i>→</i>
+        </a>
+
+        <a href="{{ url_for('profile') }}">
+            ⚙
+            <span>
+                <b>Account settings</b>
+                <small>Manage your profile</small>
+            </span>
+            <i>→</i>
+        </a>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block heading %}Announcements{% endblock %}{% block content %}
+<section class="welcome-row"><div><span class="eyebrow">A CONNECTED TEAM IS A STRONGER TEAM</span><h1>What’s happening.</h1><p>Updates, reminders and useful notes from your learning and development team.</p></div></section>
+{% if current_user.role in ['admin', 'head_admin'] %}<form class="panel announcement-form" method="post">{% if current_user.role == 'head_admin' %}
+<span class="eyebrow">EXECUTIVE BROADCAST · HEAD ADMINISTRATOR</span>
+{% else %}
+<span class="eyebrow">SHARE AN UPDATE</span>
+{% endif %}<div class="field"><label>Headline</label><input name="title" required placeholder="A short, helpful headline"></div><div class="field"><label>Message</label><textarea name="body" rows="3" required placeholder="Write an update for your colleagues..."></textarea></div><button class="btn btn-primary">Publish announcement</button></form>{% endif %}
+<div class="announcement-list">{% for item in announcements %}<article class="panel announcement-card"><span class="announcement-symbol">✳</span><div><span class="eyebrow">{{ item.created_at.strftime('%d %B %Y') }}</span><h3>{{ item.title }}</h3><p>{{ item.body }}</p></div></article>{% else %}<div class="empty-state">No announcements have been shared yet.</div>{% endfor %}</div>
+{% endblock %}

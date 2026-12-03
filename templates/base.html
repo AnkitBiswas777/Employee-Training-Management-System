@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}PeopleGrow | Employee Training{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+{% if current_user %}
+<aside class="sidebar"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">P</span><span>people<span class="brand-light">grow</span><small>LEARNING & DEVELOPMENT</small></span></a>
+
+<nav>
+{% if current_user.role == 'head_admin' %}
+
+<div class="side-label">EXECUTIVE CONTROL</div>
+<a href="{{ url_for('head_admin_dashboard') }}">◈ <span>Executive overview</span></a>
+<a href="{{ url_for('team') }}">♙ <span>People & teams</span></a>
+<a href="{{ url_for('enrollments') }}">☷ <span>Training assignments</span></a>
+<a href="{{ url_for('courses') }}">▤ <span>Training catalogue</span></a>
+<a href="{{ url_for('feedback_results') }}">▥ <span>Feedback insights</span></a>
+<a href="{{ url_for('announcements') }}">▧ <span>Announcements</span></a>
+
+{% elif current_user.role == 'admin' %}
+
+<div class="side-label">ADMINISTRATION</div>
+<a href="{{ url_for('dashboard') }}">◫ <span>Overview</span></a>
+<a href="{{ url_for('team') }}">♙ <span>People & teams</span></a>
+<a href="{{ url_for('courses') }}">▤ <span>Training catalogue</span></a>
+<a href="{{ url_for('enrollments') }}">☷ <span>Assignments</span></a>
+<a href="{{ url_for('feedback_results') }}">▥ <span>Feedback insights</span></a>
+<a href="{{ url_for('announcements') }}">▧ <span>Announcements</span></a>
+
+{% else %}
+
+<div class="side-label">WORKSPACE</div>
+<a href="{{ url_for('dashboard') }}">◫ <span>Overview</span></a>
+<a href="{{ url_for('courses') }}">▤ <span>Training catalogue</span></a>
+<a href="{{ url_for('my_learning') }}">◷ <span>My learning</span></a>
+<a href="{{ url_for('announcements') }}">▧ <span>Announcements</span></a>
+<a href="{{ url_for('feedback') }}">✦ <span>Training feedback</span></a>
+
+{% endif %}
+</nav>
+
+<div class="sidebar-bottom"><div class="help-card"><strong>Keep growing.</strong><p>Small steps today create new possibilities tomorrow.</p></div><a href="{{ url_for('profile') }}">⚙ <span>My profile</span></a><a href="{{ url_for('logout') }}">↗ <span>Sign out</span></a></div></aside>
+{% endif %}
+<main class="{{ 'main-with-sidebar' if current_user else 'main-public' }}">
+{% if current_user %}<header class="topbar"><div><span class="eyebrow">PEOPLE DEVELOPMENT</span><div class="top-title">{% block heading %}Your learning space{% endblock %}</div></div><div class="top-user"><div class="avatar">{{ current_user.name[:1]|upper }}</div><div><strong>{{ current_user.name }}</strong><small>{{ current_user.job_title or current_user.role|title }}</small></div></div></header>{% endif %}
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+<footer class="footer">PeopleGrow <span>·</span> Building skills, confidence and opportunity.</footer></main></body></html>

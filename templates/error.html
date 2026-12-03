@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block heading %}Something went wrong{% endblock %}{% block content %}<div class="error-page"><span class="error-code">{{ code }}</span><h1>Let's get you back on track.</h1><p>{{ message }}</p><a class="btn btn-primary" href="{{ url_for('dashboard') if current_user else url_for('index') }}">Back to safety →</a></div>{% endblock %}
